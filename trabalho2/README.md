@@ -35,7 +35,7 @@ python -m venv .venv
 .\iniciar_sistema.bat
 ```
 
-Ele abre os quatro fornecedores, o backend e o servidor do frontend, cada um em uma janela, e depois o navegador em http://127.0.0.1:8000. Para encerrar, feche as janelas.
+Ele abre os quatro fornecedores, o backend e o servidor do frontend, cada um em uma janela, e depois o navegador em http://127.0.0.1:8000. Para encerrar, feche as janelas. A página precisa ser aberta por esse endereço: abrindo o `index.html` direto do arquivo, a pesquisa não funciona.
 
 ## Testar
 
