@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comparador de Hospedagens</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo capa">
+    <div class="centro">
+      <h1>Comparador de Hospedagens</h1>
+      <p>Uma pesquisa, quatro fornecedores, o menor preço primeiro.</p>
+    </div>
+    <svg class="paisagem" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="905" cy="52" r="30" fill="#f2b880"/>
+      <path fill="#1d6470" d="M0 120V78Q110 30 230 76Q300 20 360 24Q420 30 450 82Q600 45 760 88Q900 55 1040 90Q1120 62 1200 74V120Z"/>
+      <path fill="#2c7a7b" d="M560 120V72h26V56h30v24h18V64h28v56zM700 120V84h22V68h16v-10h8v10h14v52z"/>
+      <path fill="#3d8f8b" d="M0 120V100Q180 72 380 100T780 102Q980 78 1200 104V120Z"/>
+    </svg>
+  </header>
+
+  <main class="centro">
+    <form id="formulario" class="busca">
+      <label class="largo">Destino
+        <input name="destino" list="cidades" required placeholder="Para onde você vai?">
+        <datalist id="cidades">
+          <option value="Rio de Janeiro"></option>
+          <option value="São Paulo"></option>
+          <option value="Belém"></option>
+          <option value="Marabá"></option>
+        </datalist>
+      </label>
+      <label>Check-in <input type="date" name="checkin" required></label>
+      <label>Check-out <input type="date" name="checkout" required></label>
+      <label class="curto">Hóspedes <input type="number" name="hospedes" min="1" value="2" required></label>
+      <button type="submit" id="botao">Pesquisar</button>
+    </form>
+
+    <p id="consultando" role="status" hidden>Consultando os quatro fornecedores...</p>
+    <p id="aviso" role="status" hidden></p>
+
+    <section id="destinos">
+      <h2>Escolha um destino</h2>
+      <div class="destinos">
+        <button type="button" data-destino="Rio de Janeiro" style="--fundo:#0f4c5c">
+          <svg viewBox="0 0 120 60" aria-hidden="true"><circle cx="92" cy="18" r="9" fill="#f2b880"/><path fill="#2c7a7b" d="M0 60V44Q20 40 30 22Q40 6 50 24Q56 36 62 38Q70 16 80 34Q95 52 120 46V60Z"/></svg>
+          <strong>Rio de Janeiro</strong><span>RJ</span>
+        </button>
+        <button type="button" data-destino="São Paulo" style="--fundo:#7a3b69">
+          <svg viewBox="0 0 120 60" aria-hidden="true"><path fill="#a9608f" d="M8 60V30h16v30zM28 60V14h18v46zM50 60V36h14v24zM68 60V22h6v-10h4v10h8v38zM92 60V32h20v28z"/></svg>
+          <strong>São Paulo</strong><span>SP</span>
+        </button>
+        <button type="button" data-destino="Belém" style="--fundo:#a4552d">
+          <svg viewBox="0 0 120 60" aria-hidden="true"><path fill="#d98a5b" d="M26 52V28l10-14 10 14v24zM52 52V34h30v18zM82 52V28l10-14 10 14v24z"/><path fill="#f2b880" d="M0 52Q30 46 60 52T120 52V60H0Z"/></svg>
+          <strong>Belém</strong><span>PA</span>
+        </button>
+        <button type="button" data-destino="Marabá" style="--fundo:#2f6b42">
+          <svg viewBox="0 0 120 60" aria-hidden="true"><path fill="none" stroke="#8fc59f" stroke-width="3" d="M0 28h120M10 28v20M110 28v20M10 40Q35 18 60 40T110 40"/><path fill="#5d9c70" d="M0 48Q30 40 60 48T120 48V60H0Z"/></svg>
+          <strong>Marabá</strong><span>PA</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="resultados" hidden>
+      <h2 id="titulo"></h2>
+      <p id="tempo" class="discreto"></p>
+      <div id="fornecedores" class="fornecedores"></div>
+      <ul id="lista"></ul>
+    </section>
+  </main>
+
+  <footer class="centro">
+    <a href="simulador.html" target="_blank">Simulador de falhas</a> (para testes)
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

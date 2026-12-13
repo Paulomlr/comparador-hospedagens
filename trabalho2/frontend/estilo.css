@@ -1,0 +1,198 @@
+:root {
+  --petroleo: #0f4c5c;
+  --coral: #c94a30;
+  --areia: #fbf6ee;
+  --texto: #26323a;
+  --suave: #5f6c75;
+  --borda: #e7ddcd;
+  --bom: #2f7d4a;
+  --ruim: #b3342b;
+  --atencao: #9a6000;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--texto);
+  background: var(--areia);
+}
+
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }
+h2 { color: var(--petroleo); margin: 32px 0 4px; font-size: 1.35rem; }
+
+.centro { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+
+/* topo */
+.topo { background: var(--petroleo); color: #fff; padding: 30px 0 24px; }
+.topo h1 { margin: 0; font-size: 2.1rem; }
+.topo p { margin: 6px 0 0; color: #cfe3e6; }
+.capa { padding-bottom: 0; }
+.paisagem { display: block; width: 100%; height: 120px; margin-top: -8px; }
+
+/* formulário (sobe por cima da paisagem) */
+.busca {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin-top: -34px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 0 10px 28px rgba(15, 76, 92, 0.18);
+}
+label { display: flex; flex-direction: column; gap: 5px; font-size: 0.8rem; font-weight: 600; color: var(--petroleo); flex: 1 1 130px; }
+label.largo { flex: 2 1 200px; }
+label.curto { flex: 0 1 90px; }
+input {
+  width: 100%;
+  height: 42px;
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 8px 10px;
+  border: 1px solid #c9bfae;
+  border-radius: 6px;
+  color: var(--texto);
+}
+input:focus, button:focus-visible, a:focus-visible { outline: 3px solid #f2b880; outline-offset: 1px; }
+
+button { font: inherit; border: 0; cursor: pointer; }
+#botao, .painel button {
+  height: 42px;
+  font-weight: 600;
+  padding: 0 24px;
+  border-radius: 6px;
+  background: var(--coral);
+  color: #fff;
+}
+#botao:hover { background: #ab3d26; }
+#botao:disabled { opacity: 0.6; cursor: wait; }
+
+/* avisos */
+#consultando, #aviso { margin: 20px 0 0; padding: 12px 14px; border-radius: 8px; }
+#consultando { display: flex; align-items: center; gap: 10px; background: #e5f0f1; color: var(--petroleo); }
+#consultando::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border: 3px solid #b5d3d6;
+  border-top-color: var(--petroleo);
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+#aviso { background: #fff1cf; border-left: 5px solid #e0a100; }
+#aviso.erro { background: #fbe2df; border-color: var(--ruim); }
+
+/* atalhos de destino */
+.destinos { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 12px; }
+.destinos button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 10px;
+  background: var(--fundo);
+  color: #fff;
+  text-align: left;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.destinos button:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18); }
+.destinos svg { width: 100%; height: auto; }
+.destinos strong { font-family: Georgia, serif; font-size: 1.1rem; padding: 10px 14px 0; }
+.destinos span { font-size: 0.8rem; opacity: 0.85; padding: 2px 14px 12px; }
+
+.discreto { color: var(--suave); margin: 0 0 14px; font-size: 0.9rem; }
+
+/* situação dos fornecedores */
+.fornecedores { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 18px; }
+.fornecedor {
+  background: var(--fundo-situacao);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  color: var(--suave);
+}
+.fornecedor strong { display: block; color: var(--texto); font-size: 0.9rem; }
+.fornecedor .situacao { color: var(--cor-situacao); font-weight: 700; font-size: 0.9rem; margin: 2px 0; }
+.fornecedor .situacao::before { content: "● "; }
+.bom { --cor-situacao: var(--bom); --fundo-situacao: #e6f2e8; }
+.ruim { --cor-situacao: var(--ruim); --fundo-situacao: #fbe6e3; }
+.atencao { --cor-situacao: var(--atencao); --fundo-situacao: #fdf0d0; }
+
+/* lista de hospedagens */
+#lista { list-style: none; margin: 0; padding: 0; }
+.hospedagem {
+  display: grid;
+  grid-template-columns: 76px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 12px 18px 12px 12px;
+  margin-bottom: 10px;
+}
+.icone {
+  display: grid;
+  place-items: center;
+  height: 76px;
+  border-radius: 8px;
+  background: var(--cor-tipo, var(--petroleo));
+  color: #fff;
+}
+.icone svg { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.hospedagem h3 { margin: 0 0 4px; font-size: 1.12rem; }
+.estrelas { color: #cf8f00; letter-spacing: 2px; }
+.tipo { color: var(--cor-tipo); font-weight: 600; text-transform: capitalize; margin-right: 10px; }
+.fonte { color: var(--suave); font-size: 0.82rem; margin-top: 3px; }
+.preco { text-align: right; white-space: nowrap; }
+.preco strong { display: block; font-size: 1.4rem; color: var(--petroleo); }
+.preco span { color: var(--suave); font-size: 0.82rem; }
+
+.hospedagem.mais-barata { background: #fff4ee; border: 2px solid var(--coral); }
+.mais-barata .preco strong { color: var(--coral); font-size: 1.7rem; }
+.etiqueta {
+  display: inline-block;
+  background: var(--coral);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 5px;
+}
+
+.hotel { --cor-tipo: #0f4c5c; }
+.pousada { --cor-tipo: #a4552d; }
+.hostel { --cor-tipo: #846400; }
+.resort { --cor-tipo: #2f6b42; }
+.apartamento { --cor-tipo: #7a3b69; }
+
+footer.centro { padding-top: 32px; padding-bottom: 32px; font-size: 0.85rem; color: var(--suave); }
+a { color: var(--petroleo); }
+
+/* simulador */
+.painel { background: #fff; border: 1px solid var(--borda); border-radius: 10px; padding: 14px 16px; margin-top: 12px; }
+.painel h3 { margin: 0; color: var(--petroleo); }
+.painel p { margin: 4px 0 10px; color: var(--suave); font-size: 0.9rem; }
+.painel button { height: 36px; padding: 0 14px; margin: 0 6px 6px 0; font-size: 0.9rem; background: var(--petroleo); }
+.painel button:hover { background: #0a3643; }
+.painel button.normal { background: var(--bom); }
+
+@media (max-width: 600px) {
+  .topo h1 { font-size: 1.6rem; }
+  label, label.largo { flex-basis: 100%; }
+  label.curto { flex-basis: 90px; }
+  .destinos { grid-template-columns: 1fr 1fr; }
+  .fornecedores { grid-template-columns: 1fr 1fr; }
+  .hospedagem { grid-template-columns: 56px 1fr; }
+  .icone { height: 56px; }
+  .icone svg { width: 30px; height: 30px; }
+  .preco { grid-column: 2; text-align: left; }
+}

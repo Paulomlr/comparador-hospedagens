@@ -7,3 +7,10 @@ agregador/registro_tempos.csv
 
 # configuração local do editor
 .vscode/
+
+# ambiente virtual do trabalho 2
+.venv/
+
+# registro de falhas gerado pelo backend do trabalho 2
+trabalho2/backend/registro_falhas.csv
+trabalho2/experimentos/resultados_rapido/

@@ -1,0 +1,13 @@
+﻿passo;situacao;tempo_total_ms;status_C;tentativas_C;circuito_C;teste_disjuntor;resultados
+1;C ligado;2012;sucesso;1;fechado;nao;8
+2;C ligado;2018;sucesso;1;fechado;nao;8
+3;C desligado;4579;indisponivel;2;fechado;nao;6
+4;C desligado;4601;indisponivel;2;fechado;nao;6
+5;C desligado;4580;indisponivel;2;aberto;nao;6
+6;C desligado;2020;circuito_aberto;0;aberto;nao;6
+7;C desligado;2019;circuito_aberto;0;aberto;nao;6
+8;C desligado, após 15 s;2051;indisponivel;1;aberto;sim;6
+9;C desligado;2020;circuito_aberto;0;aberto;nao;6
+10;C religado;2020;circuito_aberto;0;aberto;nao;6
+11;C religado, após 15 s;2020;sucesso;1;fechado;sim;8
+12;C religado;2019;sucesso;1;fechado;nao;8

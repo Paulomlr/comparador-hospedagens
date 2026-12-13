@@ -1,5 +1,7 @@
 # Comparador de Hospedagens
 
+> O Trabalho 2 (aplicação Web com tolerância a falhas) está na pasta [trabalho2](trabalho2/README.md). O texto abaixo é sobre o Trabalho 1.
+
 Trabalho 1 de Sistemas Distribuídos (UNIFESSPA, FACSI), Tema 4: Comparador de Hospedagens.
 
 Aplicação cliente-servidor em Python que pesquisa hospedagens em quatro fornecedores independentes, usando sockets TCP. O agregador consulta os fornecedores de duas formas: um de cada vez (sequencial) e todos ao mesmo tempo, com threads (concorrente). O projeto compara o tempo das duas formas. Os dados de hospedagem são simulados.
