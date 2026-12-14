@@ -56,32 +56,33 @@ def consultar_fornecedor(nome, url, parametros, disjuntor, timeout, max_tentativ
     """Consulta um fornecedor e devolve um resumo do que aconteceu."""
     inicio = time.perf_counter()
     permissao = disjuntor.permitir()
+    teste = permissao == "teste"
+    tentativas, falhas, erros = 0, [], []
 
     if permissao is None:
         status, hospedagens, mensagem = "circuito_aberto", [], "chamada bloqueada pelo disjuntor"
-        tentativas, falhas = 0, []
     else:
         # a chamada de teste do disjuntor é feita uma única vez
-        limite = 1 if permissao == "teste" else max_tentativas
-        tentativas, falhas = 0, []
+        limite = 1 if teste else max_tentativas
         try:
             while True:
                 tentativas += 1
                 status, hospedagens, mensagem, pode_repetir = tentar_uma_vez(url, parametros, timeout)
                 if status != "sucesso":
                     falhas.append(status)
+                    erros.append(mensagem)
                 if not pode_repetir or tentativas >= limite:
                     break
                 time.sleep(intervalo)
         except Exception:
-            disjuntor.registrar_falha()  # não deixar o teste do disjuntor preso
+            disjuntor.registrar_falha(teste)  # não deixar o teste do disjuntor preso
             raise
 
         # "recusado" significa que o serviço está no ar, só não aceitou o pedido
         if status in ("sucesso", "recusado"):
-            disjuntor.registrar_sucesso()
+            disjuntor.registrar_sucesso(teste)
         else:
-            disjuntor.registrar_falha()
+            disjuntor.registrar_falha(teste)
 
     situacao = disjuntor.situacao()
     return {
@@ -90,8 +91,9 @@ def consultar_fornecedor(nome, url, parametros, disjuntor, timeout, max_tentativ
         "mensagem": mensagem,
         "tempo_ms": round((time.perf_counter() - inicio) * 1000),
         "tentativas": tentativas,
-        "teste_disjuntor": permissao == "teste",
+        "teste_disjuntor": teste,
         "falhas": falhas,
+        "erros": erros,
         "circuito": situacao["estado"],
         "segundos_para_testar": situacao["segundos_para_testar"],
         "hospedagens": hospedagens,

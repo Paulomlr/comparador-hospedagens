@@ -1,0 +1,27 @@
+@startuml
+left to right direction
+
+actor "Usuário" as U
+actor "Testador" as T
+actor "Fornecedor de hospedagem" as F
+
+rectangle "Comparador de Hospedagens (Web)" {
+  usecase "UC01\nPesquisar hospedagens" as UC01
+  usecase "UC02\nConsultar fornecedores" as UC02
+  usecase "UC03\nVisualizar resultados" as UC03
+  usecase "UC04\nTratar falha de fornecedor" as UC04
+  usecase "UC05\nRegistrar tempos e falhas" as UC05
+  usecase "UC06\nSimular falhas" as UC06
+}
+
+U -- UC01
+U -- UC03
+UC02 -- F
+T -- UC06
+UC06 -- F
+
+UC01 ..> UC02 : <<include>>
+UC01 ..> UC03 : <<include>>
+UC01 ..> UC05 : <<include>>
+UC04 ..> UC02 : <<extend>>
+@enduml

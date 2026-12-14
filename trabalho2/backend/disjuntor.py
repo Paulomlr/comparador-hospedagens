@@ -33,14 +33,19 @@ class Disjuntor:
             # aberto ainda dentro do tempo, ou já existe um teste em andamento
             return None
 
-    def registrar_sucesso(self):
+    # Com o circuito aberto ou em teste, só vale o resultado da chamada de teste:
+    # o de uma pesquisa antiga, que terminou atrasada, é ignorado.
+
+    def registrar_sucesso(self, teste=False):
         with self._trava:
+            if self._estado != FECHADO and not teste:
+                return
             self._estado = FECHADO
             self._falhas = 0
 
-    def registrar_falha(self):
+    def registrar_falha(self, teste=False):
         with self._trava:
-            if self._estado == ABERTO:
+            if self._estado != FECHADO and not teste:
                 return
             self._falhas += 1
             # no meio aberto, uma falha no teste já abre de novo

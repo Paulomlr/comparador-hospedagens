@@ -2,28 +2,9 @@
 
 ## Casos de uso
 
-```mermaid
-flowchart LR
-    U([Usuário])
-    T([Testador])
-    F([Fornecedores A, B, C e D])
+![Diagrama de casos de uso](casos_de_uso.png)
 
-    subgraph Sistema
-        UC1(["Pesquisar hospedagens"])
-        UC2(["Ver resultados e fornecedores sem resposta"])
-        UC3(["Consultar fornecedores"])
-        UC4(["Registrar tempos e falhas"])
-        UC5(["Provocar e desfazer falhas"])
-    end
-
-    U --> UC1
-    U --> UC2
-    UC1 -. inclui .-> UC3
-    UC1 -. inclui .-> UC4
-    UC3 --> F
-    T --> UC5
-    UC5 --> F
-```
+O mesmo diagrama em PlantUML está em [casos_de_uso.puml](casos_de_uso.puml). A descrição de cada caso de uso está em [requisitos.md](requisitos.md).
 
 ## Arquitetura distribuída
 

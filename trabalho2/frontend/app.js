@@ -173,6 +173,7 @@ formulario.checkout.value = daquiA(10);
 
 for (const botao of document.querySelectorAll("[data-destino]")) {
   botao.addEventListener("click", () => {
+    if (elemento("botao").disabled) return; // já há uma pesquisa em andamento
     formulario.destino.value = botao.dataset.destino;
     formulario.requestSubmit();
   });

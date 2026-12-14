@@ -14,3 +14,6 @@ agregador/registro_tempos.csv
 # registro de falhas gerado pelo backend do trabalho 2
 trabalho2/backend/registro_falhas.csv
 trabalho2/experimentos/resultados_rapido/
+
+# arquivos do Finder do macOS
+.DS_Store

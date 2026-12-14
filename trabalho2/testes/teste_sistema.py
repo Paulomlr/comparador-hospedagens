@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.join(PASTA, "fornecedores"))
 sys.path.insert(0, os.path.join(PASTA, "backend"))
 
 from app import criar_app as criar_backend  # noqa: E402
+from disjuntor import Disjuntor  # noqa: E402
 from fornecedor import criar_app as criar_fornecedor  # noqa: E402
 
 logging.getLogger("werkzeug").setLevel(logging.ERROR)
@@ -145,6 +146,26 @@ def main():
             any(l["houve_timeout"] == "sim" for l in linhas)
             and any(l["novas_tentativas"] == "1" for l in linhas)
             and any(l["status"] == "circuito_aberto" for l in linhas))
+    confere("registrou o erro mesmo quando a nova tentativa deu certo",
+            any(l["status"] == "sucesso" and l["novas_tentativas"] == "1" and "503" in l["erro"]
+                for l in linhas))
+
+    print("\n--- disjuntor com pesquisas simultâneas ---")
+    agora = [0.0]
+    disjuntor = Disjuntor(3, 15, relogio=lambda: agora[0])
+    estado = lambda: disjuntor.situacao()["estado"]
+    for _ in range(3):
+        disjuntor.registrar_falha()
+    disjuntor.registrar_sucesso()  # pesquisa antiga que só agora terminou
+    confere("sucesso atrasado não fecha o circuito aberto", estado() == "aberto")
+    agora[0] = 15
+    disjuntor.permitir()  # libera o teste
+    disjuntor.registrar_falha()
+    confere("falha atrasada não derruba o teste em andamento", estado() == "meio_aberto")
+    disjuntor.registrar_sucesso()
+    confere("sucesso atrasado não vale como teste", estado() == "meio_aberto")
+    disjuntor.registrar_sucesso(teste=True)
+    confere("o sucesso do próprio teste fecha o circuito", estado() == "fechado")
 
     print(f"\n{total - falhas} de {total} verificações OK")
     sys.exit(1 if falhas else 0)

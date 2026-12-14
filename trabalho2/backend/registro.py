@@ -25,11 +25,13 @@ class Registro:
 
         linhas = []
         for r in resultados:
+            # erros de todas as tentativas (sem repetir), mesmo que a última dê certo
+            erro = " | ".join(dict.fromkeys(r["erros"])) or r["mensagem"]
             linhas.append([
                 agora, pesquisa, destino, r["fonte"], r["status"], r["tempo_ms"],
                 r["tentativas"], max(0, r["tentativas"] - 1),
                 "sim" if "timeout" in r["falhas"] else "nao",
-                r["mensagem"], r["circuito"],
+                erro, r["circuito"],
                 "sim" if r["status"] == "sucesso" else "nao", total_ms,
                 "sim" if r["teste_disjuntor"] else "nao",
             ])
